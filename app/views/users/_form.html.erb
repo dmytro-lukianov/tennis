@@ -1,0 +1,121 @@
+<%= form_for @user, :html => { multipart: true, :class => "form-horizontal user" } do |f| %>
+
+  <% if @user.errors.any? %>
+    <div id="error_expl" class="panel panel-danger">
+      <div class="panel-heading">
+        <h3 class="panel-title"><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h3>
+      </div>
+      <div class="panel-body">
+        <ul>
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label "Фамилия", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+      <%= f.text_field :surname, :class => 'form-control', :required => true %>
+    </div>
+    <%=f.error_span(:surname) %>
+  </div>
+  <div class="form-group">
+    <%= f.label "Имя", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+      <%= f.text_field :name, :class => 'form-control', :required => true %>
+    </div>
+    <%=f.error_span(:name) %>
+  </div>
+  <div class="form-group">
+    <%= f.label "Телефон", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+      <%= f.telephone_field :phone, :placeholder => "Phone - (123) 456-7890", :class => 'form-control', :required => true %>
+    </div>
+    <%=f.error_span(:phone) %>
+  </div>
+  <div class="form-group">
+    <%= f.label "Электронная почта", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+      <%= f.email_field :email, :class => 'form-control' , :required => true%>
+    </div>
+    <%=f.error_span(:email) %>
+  </div>
+
+  <% if action_name == 'New' or session[:user_id] == @user.id %>
+  
+	  <div class="form-group">
+	    <%= f.label "Пароль", :class => 'control-label col-lg-2' %>
+	    <div class="col-lg-10">
+	      <%= f.password_field :password, :class => 'form-control', :required => true %>
+	    </div>
+	    <%=f.error_span(:password) %>
+	  </div>
+	  <div class="form-group">
+	    <%= f.label "Повтор пароля", :class => 'control-label col-lg-2' %>
+	    <div class="col-lg-10">
+	      <%= f.password_field :password_confirmation, :class => 'form-control' , :required => true%>
+	    </div>
+	    <%=f.error_span(:password_confirmation) %>
+	  </div>
+
+  <% end %>
+
+  <% if session[:isadmin] == true %>
+
+	  <div class="form-group">
+	    <%= f.label "Администратор", :class => 'control-label col-lg-2' %>
+	    <div class="col-lg-10">
+	      <%= f.check_box :isadmin, :class => 'form-control' %>
+	    </div>
+	    <%=f.error_span(:isadmin) %>
+	  </div>
+
+	  <div class="form-group">
+	    <%= f.label "Подтвержден", :class => 'control-label col-lg-2' %>
+	    <div class="col-lg-10">
+	      <%= f.check_box :confirmed, :class => 'form-control' %>
+	    </div>
+	    <%=f.error_span(:confirmed) %>
+	  </div>
+
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label "Тренер", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+      <%= f.check_box :istrainer, :class => 'form-control' %>
+    </div>
+    <%=f.error_span(:istrainer) %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label "Фото", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+		<div class = "display:inline-block">
+           <%= f.file_field :image %>
+		   <%= link_to image_tag(@user.image.url(:med)), @user.image.url %>
+	    </div>
+    </div>
+    <%=f.error_span(:image) %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label "О себе", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+      <%= f.text_area :about, :class => 'form-control' %>
+    </div>
+    <%=f.error_span(:about) %>
+  </div>
+
+  <div class="form-group">
+    <div class="col-lg-offset-2 col-lg-10">
+      <%= f.submit "Сохранить", :class => 'btn btn-primary' %>
+      <%= link_to t('.cancel', :default => "Отменить"),
+                users_path, :class => 'btn btn-default' %>
+    </div>
+  </div>
+
+<% end %>

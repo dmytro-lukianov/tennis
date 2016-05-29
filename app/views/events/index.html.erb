@@ -1,0 +1,42 @@
+<%- model_class = Event -%>
+<div class="page-header">
+  <h1><%=t '.title', :default => "Мои резервы" %></h1>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Корт</th>
+      <th>Автор</th>
+      <th>Дата</th>
+      <th>Время</th>
+      <th>Приглашаю партнера</th>
+      <th>Создан</th>
+      <th>Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @events.each do |event| %>
+      <tr>
+        <td><%= event.resource.title %></td>
+        <td><%= event.user.full_name %></td>
+        <td><%= event.start.strftime('%A %d %b') %></td>
+        <td><%= event.start.strftime('%H: %M') + ' - ' + event.end.strftime('%H: %M')%></td>
+        <td><%= event.need_partner? ? 'Да' : 'Нет' %></td>
+        <td><%=event.created_at.to_formatted_s(:short) %></td>
+        <td>
+          <%= link_to t('.edit', :default => "Изменить"),
+                      edit_event_path(event), :class => 'btn btn-default btn-xs' %>
+          <%= link_to t('.destroy', :default => "Удалить"),
+                      event_path(event),
+                      :method => :delete,
+                      :data => { :confirm => t('.confirm', :default => t("helpers.links.confirm", :default => 'Are you sure?')) },
+                      :class => 'btn btn-xs btn-danger' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to t('.new', :default => "Создать новый"),
+            new_event_path,
+            :class => 'btn btn-primary' %>

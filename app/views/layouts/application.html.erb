@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tennis</title>
+  <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => true %>
+  <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>
+  <%= csrf_meta_tags %>
+</head>
+<body>
+
+<%= bootstrap_flash %>
+
+<%= nav_bar responsive: true, static: :top, brand: "Корты" do %>
+    <%= menu_group do %>
+        <%= menu_item "Сетка резервов", root_path %>
+        <% if session[:user_id] %>
+		   <%= menu_item "Мои резервы", events_path %>
+           <%= menu_item "Тренеры", trainers_path %>
+           <%= menu_item "Участники", users_path %>
+		<% end %>
+		
+		<% if session[:isadmin] %>
+           <%= menu_item "Ресурсы", resources_path %>
+		<% end %>
+		
+    <% end %>
+    <% if session[:user_id] %>
+        <%= menu_group pull: :right do %>
+		   <%= link_to image_tag(User.find(session[:user_id]).image.url(:small)), User.find(session[:user_id]).image.url %>
+		   <%= menu_item "Мой профиль", edit_user_path(session[:user_id]) %>
+		   <%= menu_item "Выйти", '/sessions/logoff' %>
+		<% end %>
+    <% else %>
+        <%= menu_group pull: :right do %>
+            <%= menu_item "Регистрация", new_user_path %>
+            <%= form_for User.new, url: '/sessions/login' do |f| -%>
+              <p><%= f.text_field :email, placeholder: 'E-mail' %></p>
+              <p><%= f.password_field :password, placeholder: 'пароль' %></p>
+              <p><%= f.submit "Войти" %></p>
+            <% end -%>
+        <% end %>
+    <% end %>
+<% end %>
+
+<%= yield %>
+
+</body>
+</html>

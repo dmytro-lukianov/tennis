@@ -1,0 +1,104 @@
+<%= form_for @event, :html => { :class => "form-horizontal event" } do |f| %>
+
+  <% if @event.errors.any? %>
+    <div id="error_expl" class="panel panel-danger">
+      <div class="panel-heading">
+        <h3 class="panel-title"><%= pluralize(@event.errors.count, "error") %> prohibited this event from being saved:</h3>
+      </div>
+      <div class="panel-body">
+        <ul>
+        <% @event.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label "Корт", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+	  <%= f.collection_select :resource_id, Resource.all, :id, :title, {prompt: "Выберите корт"}, {required: true, class: "form-control"} %>
+	  
+    </div>
+    <%=f.error_span(:resource_id) %>
+  </div>
+
+  <div class="form-group">
+
+    <%= f.label "Дата", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-2">
+	 <% if !@event.errors.any? %>
+	    <%= select_day(@event.day, {:field_name => 'day', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% else %>	
+	    <%= select_day(Time.now, {:field_name => 'day', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% end %>
+    </div>
+
+    <%= f.label "Месяц", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-2">
+	 <% if !@event.errors.any? %>
+        <%= select_month(@event.month, {:field_name => 'month', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% else %>	
+        <%= select_month(Time.now, {:field_name => 'month', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% end %>
+    </div>
+
+    <%= f.label "Год", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-2">
+	 <% if !@event.errors.any? %>
+        <%= select_year(@event.year, {:field_name => 'year', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% else %>	
+        <%= select_year(Time.now, {:field_name => 'year', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% end %>
+    </div>
+	
+    <%=f.error_span(:start) %>
+  </div>
+
+  <div class="form-group">
+
+    <%= f.label "Время", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-1">
+	 <% if !@event.errors.any? %>
+       <%= select_hour(@event.hour, {:field_name => 'hour', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% else %>	
+       <%= select_hour(Time.now, {:field_name => 'hour', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% end %>
+    </div>
+
+    <div class="col-lg-1">
+	 <% if !@event.errors.any? %>
+       <%= select_minute(@event.minutes, {:field_name => 'minutes', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% else %>	
+       <%= select_minute(Time.now, {:field_name => 'minutes', :prefix => 'event'}, {class: "form-control"}) %>
+	 <% end %>
+    </div>
+
+    <%= f.label "Длительность, мин", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-2">
+		<%= f.number_field :quantity, :class => 'form-control' %>
+    </div>
+
+    <%=f.error_span(:start) %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label "Пригласить партнеров", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+      <%= f.check_box :need_partner, :class => 'form-control' %>
+    </div>
+    <%=f.error_span(:need_partner) %>
+  </div>
+
+   <%= f.hidden_field :user_id, :value => @event.user_id%>
+
+  <div class="form-group">
+    <div class="col-lg-offset-2 col-lg-10">
+      <%= f.submit "Сохранить", :class => 'btn btn-primary' %>
+      <%= link_to t('.cancel', :default => "Отменить"),
+                events_path, :class => 'btn btn-default' %>
+    </div>
+  </div>
+
+<% end %>

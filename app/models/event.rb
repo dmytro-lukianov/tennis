@@ -1,0 +1,147 @@
+class Event < ActiveRecord::Base
+  
+  
+  belongs_to :user
+  belongs_to :resource
+  
+  validates :resource_id, presence: {message: "Укажите корт"}
+  
+  before_save :before_save
+  before_destroy :check_delete
+  
+  def quantity=(value)
+    @quantity = value
+  end
+
+  def quantity
+    
+    if !self.start or !self.end
+      @quantity
+    else
+      ((self.end - self.start)/60).to_i
+    end
+    
+  end
+
+  def day=(value)
+    @day = value
+  end
+
+  def day
+    
+    if !self.start
+      @day
+    else
+      self.start.day
+    end
+    
+  end
+
+  def month=(value)
+    @month = value
+  end
+
+  def month
+    
+    if !self.start
+      @month
+    else
+      self.start.month
+    end
+    
+  end
+
+  def year=(value)
+    @year = value
+  end
+
+  def year
+    
+    if !self.start
+      @year
+    else
+      self.start.year
+    end
+    
+  end
+
+  def hour=(value)
+    @hour = value
+  end
+
+  def hour
+    
+    if !self.start
+      @hour
+    else
+      self.start.hour
+    end
+    
+  end
+
+  def minutes=(value)
+    @minutes = value
+  end
+
+  def minutes
+    
+    if !self.start
+      @minutes
+    else
+      self.start.min
+    end
+    
+  end
+
+  def check_intersection
+    
+    myId = self.id
+    
+    if !myId
+      myId = 0;
+    end
+    
+    event = Event
+    .where("events.resource_id = ? and events.id <> ? and events.start < ? and events.end > ?",
+    self.resource_id,myId, self.end,self.start).take
+  
+    if event
+      self.errors.add(:base,"Обнаружено пересечение c резервом #{event.user.full_name} c #{event.start.strftime('%H:%M')} по #{event.end.strftime('%H:%M')}")
+      return false
+    end
+    
+    return true
+  end
+
+  def check_rules
+    
+    if self.start < Time.zone.now
+      if self.id
+        self.errors.add(:base,"Невозможно изменить начавшийся резерв")
+      else
+        self.errors.add(:base,"Невозможно создать резерв задним числом")
+      end
+      return false
+    end
+    
+    return true
+  end
+
+  
+  def before_save
+    self.start = Time.zone.local(self.year.to_i, self.month.to_i, self.day.to_i, self.hour.to_i, self.minutes.to_i, 0)
+    self.end = self.start + self.quantity.to_i.minutes
+
+    return (check_intersection and check_rules)
+
+  end
+
+  def check_delete
+    if self.end_was < Time.zone.now
+      self.errors.add(:base,"Невозможно удалить завершенный резерв")
+      return false
+    end
+    return true
+  end
+  
+end

@@ -1,0 +1,50 @@
+<%- model_class = User -%>
+
+<div class="page-header">
+  <h1><%=t '.title', :default => "Участники: #{@users.count}" %></h1>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Аватар</th>
+      <th>Фамилия</th>
+      <th>Имя</th>
+      <th>E-Mail</th>
+      <th>Телефон</th>
+      <th>Подтвержден</th>
+      <th>Администратор</th>
+      <th>Тренер</th>
+	  <% if session[:isadmin] %>
+        <th><%=t '.actions', :default => "Действия" %></th>
+	  <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td> <%= link_to image_tag(user.image.url(:small)), user.image.url %></td>
+        <td><%= user.surname %></td>
+        <td><%= user.name %></td>
+        <td><%= user.email %></td>
+        <td><%= user.phone %></td>
+		<td><%= user.confirmed? ? 'Да' : 'Нет' %></td>
+		<td><%= user.isadmin? ? 'Да' : 'Нет' %></td>
+		<td><%= user.istrainer? ? 'Да' : 'Нет' %></td>
+	    <% if session[:isadmin] %>
+        
+		  <td>
+		     <%= link_to t('.edit', :default => "Изменить"),
+                         edit_user_path(user), :class => 'btn btn-default btn-xs' %>
+             <%= link_to t('.destroy', :default => "Удалить"),
+                         user_path(user),
+                         :method => :delete,
+                         :data => { :confirm => t('.confirm', :default => t("helpers.links.confirm", :default => 'Are you sure?')) },
+                         :class => 'btn btn-xs btn-danger' %>
+					  
+          </td>
+		<% end %>
+		
+      </tr>
+    <% end %>
+  </tbody>
+</table>

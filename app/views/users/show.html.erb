@@ -1,0 +1,28 @@
+<%- model_class = User -%>
+<div class="page-header">
+  <h1><%=t '.title', :default => model_class.model_name.human.titleize %></h1>
+</div>
+
+<dl class="dl-horizontal">
+  <dt><strong>Фамилия:</strong></dt>
+  <dd><%= @user.surname %></dd>
+  <dt><strong>Имя:</strong></dt>
+  <dd><%= @user.name %></dd>
+  <dt><strong>E-Mail:</strong></dt>
+  <dd><%= @user.email %></dd>
+  <dt><strong>Телефон:</strong></dt>
+  <dd><%= @user.phone %></dd>
+  <dt><strong>Членство подтверждено:</strong></dt>
+  <dd><%= @user.confirmed? ? 'Да' : 'Нет' %></dd>
+  <dt><strong>Администратор:</strong></dt>
+  <dd><%= @user.isadmin? ? 'Да' : 'Нет' %></dd>  
+  <dt><strong>Тренер:</strong></dt>
+  <dd><%= @user.istrainer? ? 'Да' : 'Нет' %></dd>  
+  <dt><strong>О себе:</strong></dt>
+  <dd><%= @user.about %></dd>    
+</dl>
+
+<%= link_to t('.back', :default => t("helpers.links.back")),
+              users_path, :class => 'btn btn-default'  %>
+<%= link_to t('.edit', :default => t("helpers.links.edit")),
+              edit_user_path(@user), :class => 'btn btn-default' %>
