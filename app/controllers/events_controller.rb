@@ -14,16 +14,23 @@ class EventsController < ApplicationController
 
   # GET /events/new
   def new
-    @event = Event.new
-    @event.quantity = 60
-    @event.day = Time.zone.now.day
-    @event.month = Time.zone.now.month
-    @event.year = Time.zone.now.year
-    @event.hour = Time.zone.now.hour
-    @event.minutes = 0
-    @event.user_id = session[:user_id]
     
-    return @event
+    if session[:user_id]
+    
+      @event = Event.new
+      @event.quantity = 60
+      @event.day = Time.zone.now.day
+      @event.month = Time.zone.now.month
+      @event.year = Time.zone.now.year
+      @event.hour = Time.zone.now.hour
+      @event.minutes = 0
+      @event.user_id = session[:user_id]
+    
+      return @event
+      
+    else
+      render :text => "Войдите в свою учетную запись"  
+    end
   end
 
   # GET /events/1/edit
