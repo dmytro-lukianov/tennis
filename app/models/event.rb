@@ -2,12 +2,17 @@ class Event < ActiveRecord::Base
   
   
   belongs_to :user
+  belongs_to :partner, class_name: 'User', foreign_key: 'partner_id'
+
   belongs_to :resource
   
   validates :resource_id, presence: {message: "Укажите корт"}
   
   before_save :before_save
   before_destroy :check_delete
+  
+  after_update :send_invitation
+  after_create :send_invitation
   
   def quantity=(value)
     @quantity = value
@@ -115,7 +120,7 @@ class Event < ActiveRecord::Base
 
   def check_rules
     
-    if self.start < Time.zone.now
+    if self.end < Time.zone.now
       if self.id
         self.errors.add(:base,"Невозможно изменить начавшийся резерв")
       else
@@ -142,6 +147,20 @@ class Event < ActiveRecord::Base
       return false
     end
     return true
+  end
+  
+  def send_invitation
+    
+    if self.need_partner and !self.partner_id
+      User.where('id <> ?',self.user_id).each{|user|
+        NotificationMailer.event_invitation(self,user).deliver_later
+      }
+    end
+
+    if !self.partner_id_was and self.partner_id
+      NotificationMailer.invitation_confirmed(self).deliver_later
+    end
+
   end
   
 end

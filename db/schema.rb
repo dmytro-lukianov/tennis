@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160525183342) do
+ActiveRecord::Schema.define(version: 20160530194827) do
 
   create_table "events", force: :cascade do |t|
     t.integer  "resource_id",  limit: 4,                 null: false
@@ -21,9 +21,11 @@ ActiveRecord::Schema.define(version: 20160525183342) do
     t.boolean  "need_partner",           default: false
     t.datetime "created_at",                             null: false
     t.datetime "updated_at",                             null: false
+    t.integer  "partner_id",   limit: 4
   end
 
   add_index "events", ["end"], name: "index_events_on_end", using: :btree
+  add_index "events", ["partner_id"], name: "index_events_on_partner_id", using: :btree
   add_index "events", ["resource_id"], name: "index_events_on_resource_id", using: :btree
   add_index "events", ["start"], name: "index_events_on_start", using: :btree
   add_index "events", ["user_id"], name: "index_events_on_user_id", using: :btree

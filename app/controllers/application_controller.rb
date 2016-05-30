@@ -4,4 +4,23 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
   
   add_flash_types :error, :another_custom_type
+  
+  before_action :before_checks
+
+
+  def before_checks
+    puts params[:controller]
+    puts params[:action]
+    
+    if !session[:user_id]
+      
+      if params[:controller] == 'users' or params[:controller] == 'sessions'
+        
+      else
+        render 'calendars/index'
+      end
+      
+    end
+    
+  end  
 end

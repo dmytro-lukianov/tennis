@@ -1,0 +1,31 @@
+<%- model_class = Event -%>
+<div class="page-header">
+  <h1><%=t '.title', :default => "Приглашения спарринг-партнеров" %></h1>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Корт</th>
+      <th>Автор</th>
+      <th>Дата</th>
+      <th>Время</th>
+      <th>Приглашаю партнера</th>
+      <th>Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @events.each do |event| %>
+      <tr>
+        <td><%= event.resource.title %></td>
+        <td><%= event.user.full_name %></td>
+        <td><%= event.start.strftime('%A %d %b') %></td>
+        <td><%= event.start.strftime('%H: %M') + ' - ' + event.end.strftime('%H: %M')%></td>
+        <td><%= event.need_partner? ? 'Да' : 'Нет' %></td>
+        <td>
+          <%= link_to t('.edit', :default => "Буду играть"),
+                      "/invites/#{event.id}/confirm", :class => 'btn btn-default btn-xs' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

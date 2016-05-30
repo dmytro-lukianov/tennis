@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Добрый день, <%= @event.user.full_name %></h1>
+    <p>
+		Пользователь <%= @event.partner.full_name %> принял ваше приглашение на резерв
+    </p>
+	
+	Дата: <%= @event.start.strftime('%A %d %b')%>
+	Начало: <%= @event.start.strftime('%H: %M') %><br>
+	Длительность: <%= @event.quantity %> мин<br>
+	Корт: <%= @event.resource.title %><br>
+	
+    <p>Хорошего дня!</p>
+  </body>
+</html>

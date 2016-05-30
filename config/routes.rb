@@ -11,6 +11,9 @@ Rails.application.routes.draw do
   get "calendars/index"       => "calendars#index"
   get "trainers"       => "trainers#index"
 
+  get "invites"                => "invites#index"
+  get "invites/:event/confirm"   => "invites#confirm"
+
   resources :my_events
   
   resources :users

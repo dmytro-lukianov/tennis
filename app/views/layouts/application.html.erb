@@ -15,6 +15,7 @@
         <%= menu_item "Сетка резервов", root_path %>
         <% if session[:user_id] %>
 		   <%= menu_item "Мои резервы", events_path %>
+		   <%= menu_item "Приглашения", invites_path %>
            <%= menu_item "Тренеры", trainers_path %>
            <%= menu_item "Участники", users_path %>
 		<% end %>

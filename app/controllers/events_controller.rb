@@ -119,6 +119,6 @@ class EventsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def event_params
-      params.require(:event).permit(:resource_id, :user_id, :start, :end, :need_partner,:quantity, :day, :month, :year, :hour, :minutes)
+      params.require(:event).permit(:resource_id, :user_id, :start, :end, :need_partner,:partner_id, :quantity, :day, :month, :year, :hour, :minutes)
     end
 end

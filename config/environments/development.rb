@@ -40,4 +40,20 @@ Rails.application.configure do
   # config.action_view.raise_on_missing_translations = true
   
   config.time_zone = 'Europe/Kiev'
+  
+  config.action_mailer.delivery_method = :smtp
+    config.action_mailer.smtp_settings = {
+      :address => 'email-smtp.eu-west-1.amazonaws.com',
+      :authentication => :login,
+      :user_name => 'AKIAJWIQKZOKDGYBJ67A',
+      :password => 'Ap6L1eqFoS1M6C2C2zd88mlQKsyso1HslU4pZ0YUfGHN',
+      :enable_starttls_auto => true,
+      :port => 465,
+      :return_response => true
+    }    
+  
+    # Отправитель сообщения. В случае Amazon SES, 
+    # это должен быть авторизованный для рассылки адрес
+    config.mail_from = "info@solaris-fitness.com"
+  
 end

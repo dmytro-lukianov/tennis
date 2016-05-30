@@ -17,8 +17,29 @@ class User < ActiveRecord::Base
   validates_attachment_content_type :image, content_type: /\Aimage\/.*\Z/
   
   
+  after_create :send_notifications
+  after_update :send_confirmation
+  
   def full_name
     return self.name + ' ' + self.surname
+  end
+  
+  def send_notifications
+    
+    NotificationMailer.welcome_email(self).deliver_later
+    
+    User.where('isadmin = ?',true).each{|admin|
+    
+      NotificationMailer.new_registration_email(self,admin).deliver_later
+
+    }
+    
+  end
+  
+  def send_confirmation
+    if !self.confirmed_was and self.confirmed
+      NotificationMailer.confirmation_email(self).deliver_later
+    end
   end
   
 end
