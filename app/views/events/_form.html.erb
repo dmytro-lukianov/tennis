@@ -71,7 +71,7 @@
 	 <% if !@event.errors.any? %>
        <%= select_minute(@event.minutes, {:field_name => 'minutes', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% else %>	
-       <%= select_minute(Time.now, {:field_name => 'minutes', :prefix => 'event'}, {class: "form-control"}) %>
+       <%= select_minute(0, {:field_name => 'minutes', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% end %>
     </div>
 

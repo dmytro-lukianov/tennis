@@ -134,11 +134,16 @@ class Event < ActiveRecord::Base
 
   
   def before_save
-    self.start = Time.zone.local(self.year.to_i, self.month.to_i, self.day.to_i, self.hour.to_i, self.minutes.to_i, 0)
-    self.end = self.start + self.quantity.to_i.minutes
+    
+    if @quantity.to_i < 0
+      self.errors.add(:base,"Длительность не может быть отрицательной")
+      return false
+    end
+    
+    self.start = Time.zone.local(@year.to_i, @month.to_i, @day.to_i, @hour.to_i, @minutes.to_i, 0)
+    self.end = self.start + @quantity.to_i.minutes
 
     return (check_intersection and check_rules)
-
   end
 
   def check_delete
