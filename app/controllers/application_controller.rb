@@ -9,8 +9,6 @@ class ApplicationController < ActionController::Base
 
 
   def before_checks
-    puts params[:controller]
-    puts params[:action]
     
     if !session[:user_id]
       
