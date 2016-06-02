@@ -14,8 +14,11 @@ class ApplicationController < ActionController::Base
     
     if !session[:user_id]
       
-      if params[:controller] == 'users' or params[:controller] == 'sessions'
-        
+      if 
+        params[:controller] == 'users' or 
+        params[:controller] == 'sessions' or
+        (params[:controller] == 'events' and params[:action] == 'feed') or
+        (params[:controller] == 'resources' and params[:action] == 'feed')
       else
         render 'calendars/index'
       end

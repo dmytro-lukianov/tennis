@@ -31,7 +31,7 @@
 	 <% if !@event.errors.any? %>
 	    <%= select_day(@event.day, {:field_name => 'day', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% else %>	
-	    <%= select_day(Time.now, {:field_name => 'day', :prefix => 'event'}, {class: "form-control"}) %>
+	    <%= select_day(@event.day, {:field_name => 'day', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% end %>
     </div>
 
@@ -40,7 +40,7 @@
 	 <% if !@event.errors.any? %>
         <%= select_month(@event.month, {:field_name => 'month', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% else %>	
-        <%= select_month(Time.now, {:field_name => 'month', :prefix => 'event'}, {class: "form-control"}) %>
+        <%= select_month(@event.month, {:field_name => 'month', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% end %>
     </div>
 
@@ -49,7 +49,7 @@
 	 <% if !@event.errors.any? %>
         <%= select_year(@event.year, {:field_name => 'year', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% else %>	
-        <%= select_year(Time.now, {:field_name => 'year', :prefix => 'event'}, {class: "form-control"}) %>
+        <%= select_year(@event.year, {:field_name => 'year', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% end %>
     </div>
 	
@@ -63,7 +63,7 @@
 	 <% if !@event.errors.any? %>
        <%= select_hour(@event.hour, {:field_name => 'hour', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% else %>	
-       <%= select_hour(Time.now, {:field_name => 'hour', :prefix => 'event'}, {class: "form-control"}) %>
+       <%= select_hour(@event.hour, {:field_name => 'hour', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% end %>
     </div>
 
@@ -71,7 +71,7 @@
 	 <% if !@event.errors.any? %>
        <%= select_minute(@event.minutes, {:field_name => 'minutes', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% else %>	
-       <%= select_minute(0, {:field_name => 'minutes', :prefix => 'event'}, {class: "form-control"}) %>
+       <%= select_minute(@event.minutes, {:field_name => 'minutes', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% end %>
     </div>
 
