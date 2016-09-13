@@ -29,27 +29,27 @@
     <%= f.label "Дата", :class => 'control-label col-lg-2' %>
     <div class="col-lg-2">
 	 <% if !@event.errors.any? %>
-	    <%= select_day(@event.day, {:field_name => 'day', :prefix => 'event'}, {class: "form-control"}) %>
+	    <%= select_day(@event.day.to_i, {:field_name => 'day', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% else %>	
-	    <%= select_day(@event.day, {:field_name => 'day', :prefix => 'event'}, {class: "form-control"}) %>
+	    <%= select_day(@event.day.to_i, {:field_name => 'day', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% end %>
     </div>
 
     <%= f.label "Месяц", :class => 'control-label col-lg-2' %>
     <div class="col-lg-2">
 	 <% if !@event.errors.any? %>
-        <%= select_month(@event.month, {:field_name => 'month', :prefix => 'event'}, {class: "form-control"}) %>
+        <%= select_month(@event.month.to_i, {:field_name => 'month', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% else %>	
-        <%= select_month(@event.month, {:field_name => 'month', :prefix => 'event'}, {class: "form-control"}) %>
+        <%= select_month(@event.month.to_i, {:field_name => 'month', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% end %>
     </div>
 
     <%= f.label "Год", :class => 'control-label col-lg-2' %>
     <div class="col-lg-2">
 	 <% if !@event.errors.any? %>
-        <%= select_year(@event.year, {:field_name => 'year', :prefix => 'event'}, {class: "form-control"}) %>
+        <%= select_year(@event.year.to_i, {:field_name => 'year', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% else %>	
-        <%= select_year(@event.year, {:field_name => 'year', :prefix => 'event'}, {class: "form-control"}) %>
+        <%= select_year(@event.year.to_i, {:field_name => 'year', :prefix => 'event'}, {class: "form-control"}) %>
 	 <% end %>
     </div>
 	
