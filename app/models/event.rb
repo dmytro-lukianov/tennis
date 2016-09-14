@@ -8,12 +8,19 @@ class Event < ActiveRecord::Base
   
   validates :resource_id, presence: {message: "Укажите корт"}
   
-  before_save :before_save
+  before_create :before_save
+  before_update :before_save, if: :start_changed_or_end_changed?
+  
   before_destroy :check_delete
   
   after_update :send_invitation
   after_create :send_invitation
   
+  
+  def start_changed_or_end_changed?
+     start_changed? || end_changed?
+  end
+    
   def quantity=(value)
     @quantity = value
   end
