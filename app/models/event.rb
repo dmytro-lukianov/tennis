@@ -163,14 +163,12 @@ class Event < ActiveRecord::Base
   
   def send_invitation
     
-=begin
-    Рассылка уведомлений всем пользователям о приглашении на резерв
+    # Рассылка уведомлений всем пользователям о приглашении на резерв
     if self.need_partner and !self.partner_id
       User.where('id <> ?',self.user_id).each{|user|
         NotificationMailer.event_invitation(self,user).deliver_later
       }
     end
-=end
     
     if !self.partner_id_was and self.partner_id
       NotificationMailer.invitation_confirmed(self).deliver_later
