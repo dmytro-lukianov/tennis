@@ -196,6 +196,10 @@ class Event < ActiveRecord::Base
   
   def before_save
     
+    if !self.partner_id_was and self.partner_id
+      return true
+    end
+
     if @quantity.to_i < 0
       self.errors.add(:base,"Длительность не может быть отрицательной")
       return false
