@@ -127,6 +127,10 @@ class Event < ActiveRecord::Base
 
   def check_rules
     
+    if !self.partner_id_was and self.partner_id
+      return true
+    end
+    
     if self.end < Time.zone.now
       if self.id
         self.errors.add(:base,"Невозможно изменить начавшийся резерв")
@@ -148,12 +152,6 @@ class Event < ActiveRecord::Base
       self.errors.add(:base,"Длительность одного резерва не может быть больше двух часов")
       return false
     end
-    
-    puts 'AAAAAAAAAAAAAAAAAAAA'
-    puts 'new ' + minutes_new.to_s
-    puts 'was ' + minutes_was.to_s
-    puts 'diff ' + (minutes_new - minutes_was).to_s
-    
     
     # Посчитать кол-во резервов по текущему пользователю по текущему дню
     hours_used = Event.where('user_id = ? and start between ? and ?',self.user_id,self.start.beginning_of_day,self.start.end_of_day)
