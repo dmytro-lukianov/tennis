@@ -19,10 +19,10 @@
       <tr>
         <td><%= event.resource.title %></td>
         <td><%= event.user.full_name %></td>
-        <td><%= event.start.strftime('%A %d %b') %></td>
+		<td><%= l(event.start, :format => '%A %d %b')%></td>
         <td><%= event.start.strftime('%H: %M') + ' - ' + event.end.strftime('%H: %M')%></td>
         <td><%= event.need_partner? ? 'Да' : 'Нет' %>  <%= event.partner_id? ? ',принял ' + event.partner.full_name : ''%> </td>
-        <td><%=event.created_at.to_formatted_s(:short) %></td>
+        <td><%=l(event.created_at, :format => :short) %></td>
         <td>
           <%= link_to t('.edit', :default => "Изменить"),
                       edit_event_path(event), :class => 'btn btn-default btn-xs' %>

@@ -9,7 +9,7 @@ class Event < ActiveRecord::Base
   validates :resource_id, presence: {message: "Укажите корт"}
   
   before_create :before_save
-  before_update :before_save, if: :start_changed_or_end_changed?
+  before_update :before_save #, if: :start_changed_or_end_changed?
   
   before_destroy :check_delete
   
@@ -136,6 +136,62 @@ class Event < ActiveRecord::Base
       return false
     end
     
+    minutes_new = (self.end - self.start) / 1.minutes
+
+    if self.end_was
+      minutes_was = (self.end_was - self.start_was) / 1.minutes
+    else
+      minutes_was = 0
+    end
+    
+    if minutes_new > 120
+      self.errors.add(:base,"Длительность одного резерва не может быть больше двух часов")
+      return false
+    end
+    
+    puts 'AAAAAAAAAAAAAAAAAAAA'
+    puts 'new ' + minutes_new.to_s
+    puts 'was ' + minutes_was.to_s
+    puts 'diff ' + (minutes_new - minutes_was).to_s
+    
+    
+    # Посчитать кол-во резервов по текущему пользователю по текущему дню
+    hours_used = Event.where('user_id = ? and start between ? and ?',self.user_id,self.start.beginning_of_day,self.start.end_of_day)
+    .sum('TIME_TO_SEC(TIMEDIFF(end,start))/60')
+    
+    puts 'used ' + hours_used.to_s
+    
+    if (hours_used + minutes_new - minutes_was) > 120
+      self.errors.add(:base,"Длительность резервов в течении дня не может быть больше двух часов")
+      return false
+    end
+    
+    # Посчитать кол-во резервов по текущему пользователю по неделе
+    hours_used_in_week = Event.where('user_id = ? and start between ? and ?',self.user_id,self.start.beginning_of_day.beginning_of_week,self.start.end_of_week.end_of_day)
+    .sum('TIME_TO_SEC(TIMEDIFF(end,start))/60')
+
+    if (hours_used_in_week + minutes_new - minutes_was) > 360
+      self.errors.add(:base,"Длительность резервов в течении недели не может быть больше шести часов")
+      return false
+    end
+
+    # Резервировать можно неделя в неделю
+    
+    # В Воскресенье можно резервировать на следующую неделю
+    if Time.zone.now.sunday?
+      if self.start >= Time.zone.now.beginning_of_week.beginning_of_day and self.start <= Time.zone.now.beginning_of_week.end_of_day + 14.days
+      else
+        self.errors.add(:base,"Разрешены резервы в пределах текущей недели")
+        return false
+      end  
+    else
+      if self.start >= Time.zone.now.beginning_of_week.beginning_of_day and self.start <= Time.zone.now.beginning_of_week.end_of_day + 7.days
+      else
+        self.errors.add(:base,"Разрешены резервы в пределах текущей недели")
+        return false
+      end  
+    end
+
     return true
   end
 
