@@ -13,6 +13,7 @@ class User < ActiveRecord::Base
   validates :password, confirmation: true
   
   has_attached_file :image, :default_url => "/images/original/missing.png", styles: { small: "64x64", med: "100x100", large: "200x200" }
+  has_attached_file :document
  
   validates_attachment_content_type :image, content_type: /\Aimage\/.*\Z/
   

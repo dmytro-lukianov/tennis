@@ -44,7 +44,7 @@
     <%=f.error_span(:email) %>
   </div>
 
-  <% if action_name == 'New' or session[:user_id] == @user.id %>
+  <% if action_name == 'new' or session[:user_id] == @user.id %>
   
 	  <div class="form-group">
 	    <%= f.label "Пароль", :class => 'control-label col-lg-2' %>
@@ -74,6 +74,14 @@
 	  </div>
 
 	  <div class="form-group">
+	    <%= f.label "Тренер", :class => 'control-label col-lg-2' %>
+	    <div class="col-lg-10">
+	      <%= f.check_box :istrainer, :class => 'form-control' %>
+	    </div>
+	    <%=f.error_span(:istrainer) %>
+	  </div>
+
+	  <div class="form-group">
 	    <%= f.label "Подтвержден", :class => 'control-label col-lg-2' %>
 	    <div class="col-lg-10">
 	      <%= f.check_box :confirmed, :class => 'form-control' %>
@@ -84,22 +92,28 @@
   <% end %>
 
   <div class="form-group">
-    <%= f.label "Тренер", :class => 'control-label col-lg-2' %>
-    <div class="col-lg-10">
-      <%= f.check_box :istrainer, :class => 'form-control' %>
-    </div>
-    <%=f.error_span(:istrainer) %>
-  </div>
-
-  <div class="form-group">
     <%= f.label "Фото", :class => 'control-label col-lg-2' %>
     <div class="col-lg-10">
 		<div class = "display:inline-block">
-           <%= f.file_field :image %>
+           <% if session[:user_id] == @user.id %>
+		   	<%= f.file_field :image %>
+		   <% end %>
 		   <%= link_to image_tag(@user.image.url(:med)), @user.image.url %>
 	    </div>
     </div>
     <%=f.error_span(:image) %>
+  </div>
+  <div class="form-group">
+    <%= f.label "Документ-право собственности", :class => 'control-label col-lg-2' %>
+    <div class="col-lg-10">
+		<div class = "display:inline-block">
+           <% if action_name == 'new'%>
+           		<%= f.file_field :document, :required => true %>
+		   <% end %>
+		   <%= link_to "Скачать", @user.document.url %>
+	    </div>
+    </div>
+    <%=f.error_span(:document) %>
   </div>
 
   <div class="form-group">

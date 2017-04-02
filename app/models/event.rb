@@ -140,6 +140,11 @@ class Event < ActiveRecord::Base
       return false
     end
     
+    # Для администраторов и тренеоров нет ограничений
+    if RequestStore.store[:isadmin] || RequestStore.store[:istrainer]
+      return true
+    end
+    
     minutes_new = (self.end - self.start) / 1.minutes
 
     if self.end_was
@@ -168,8 +173,8 @@ class Event < ActiveRecord::Base
     hours_used_in_week = Event.where('user_id = ? and start between ? and ?',self.user_id,self.start.beginning_of_day.beginning_of_week,self.start.end_of_week.end_of_day)
     .sum('TIME_TO_SEC(TIMEDIFF(end,start))/60')
 
-    if (hours_used_in_week + minutes_new - minutes_was) > 360
-      self.errors.add(:base,"Длительность резервов в течении недели не может быть больше шести часов")
+    if (hours_used_in_week + minutes_new - minutes_was) > 240
+      self.errors.add(:base,"Длительность резервов в течении недели не может быть больше четырех часов")
       return false
     end
 

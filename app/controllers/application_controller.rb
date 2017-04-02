@@ -10,6 +10,11 @@ class ApplicationController < ActionController::Base
 
   def before_checks
     
+    RequestStore.store[:user_id] = session[:user_id]
+    RequestStore.store[:user_name] = session[:user_name]
+    RequestStore.store[:isadmin] = session[:isadmin]
+    RequestStore.store[:istrainer] = session[:istrainer]
+    
     if !session[:user_id]
       
       if 

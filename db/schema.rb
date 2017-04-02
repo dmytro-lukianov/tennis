@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160530194827) do
+ActiveRecord::Schema.define(version: 20170402191811) do
 
   create_table "events", force: :cascade do |t|
     t.integer  "resource_id",  limit: 4,                 null: false
@@ -38,21 +38,25 @@ ActiveRecord::Schema.define(version: 20160530194827) do
   end
 
   create_table "users", force: :cascade do |t|
-    t.string   "surname",            limit: 255,                   null: false
-    t.string   "name",               limit: 255,                   null: false
-    t.string   "email",              limit: 255,                   null: false
-    t.string   "phone",              limit: 255
-    t.boolean  "confirmed",                        default: false
-    t.string   "password_digest",    limit: 255,                   null: false
-    t.datetime "created_at",                                       null: false
-    t.datetime "updated_at",                                       null: false
-    t.string   "image_file_name",    limit: 255
-    t.string   "image_content_type", limit: 255
-    t.integer  "image_file_size",    limit: 4
+    t.string   "surname",               limit: 255,                   null: false
+    t.string   "name",                  limit: 255,                   null: false
+    t.string   "email",                 limit: 255,                   null: false
+    t.string   "phone",                 limit: 255
+    t.boolean  "confirmed",                           default: false
+    t.string   "password_digest",       limit: 255,                   null: false
+    t.datetime "created_at",                                          null: false
+    t.datetime "updated_at",                                          null: false
+    t.string   "image_file_name",       limit: 255
+    t.string   "image_content_type",    limit: 255
+    t.integer  "image_file_size",       limit: 4
     t.datetime "image_updated_at"
-    t.text     "about",              limit: 65535
-    t.boolean  "isadmin",                          default: false
-    t.boolean  "istrainer",                        default: false
+    t.text     "about",                 limit: 65535
+    t.boolean  "isadmin",                             default: false
+    t.boolean  "istrainer",                           default: false
+    t.string   "document_file_name",    limit: 255
+    t.string   "document_content_type", limit: 255
+    t.integer  "document_file_size",    limit: 4
+    t.datetime "document_updated_at"
   end
 
 end

@@ -4,8 +4,6 @@ class SessionsController < ApplicationController
 
   def login
     
-    puts root_path
-    
     user = User.where("lower(email) = :email", email: params[:user][:email].downcase).first
     
     respond_to do |format|
@@ -21,6 +19,11 @@ class SessionsController < ApplicationController
           session[:isadmin] = user.isadmin
           session[:istrainer] = user.istrainer
       
+          RequestStore.store[:user_id] = user.id
+          RequestStore.store[:user_name] = user.name + ' ' + user.surname
+          RequestStore.store[:isadmin] = user.isadmin
+          RequestStore.store[:istrainer] = user.istrainer
+      
           format.html { redirect_to root_path}
 
         end
@@ -30,6 +33,11 @@ class SessionsController < ApplicationController
         session[:user_name] = nil
         session[:isadmin] = nil
         session[:istrainer] = nil
+
+        RequestStore.store[:user_id] = nil
+        RequestStore.store[:user_name] = nil
+        RequestStore.store[:isadmin] = nil
+        RequestStore.store[:istrainer] = nil
 
         format.html { redirect_to root_path, error: 'Ошибка авторизации' }
       end
@@ -45,6 +53,12 @@ class SessionsController < ApplicationController
       session[:user_name] = nil
       session[:isadmin] = nil
       session[:istrainer] = nil
+      
+      RequestStore.store[:user_id] = nil
+      RequestStore.store[:user_name] = nil
+      RequestStore.store[:isadmin] = nil
+      RequestStore.store[:istrainer] = nil
+      
       format.html { redirect_to root_path}
     end
     

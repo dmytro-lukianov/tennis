@@ -69,6 +69,6 @@ class UsersController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def user_params
-      params.require(:user).permit(:surname, :name, :string, :email, :phone, :confirmed, :password, :password_confirmation, :image, :istrainer, :isadmin, :about)
+      params.require(:user).permit(:surname, :name, :string, :email, :phone, :confirmed, :password, :password_confirmation, :image, :istrainer, :isadmin, :about, :document)
     end
 end
